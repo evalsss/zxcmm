@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>m1racle_maybe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 10% 10%,
+            rgba(155, 45, 255, 0.65),
+            transparent 32%),
+
+        radial-gradient(circle at 90% 10%,
+            rgba(0, 100, 255, 0.65),
+            transparent 32%),
+
+        radial-gradient(circle at 90% 90%,
+            rgba(0, 255, 210, 0.55),
+            transparent 32%),
+
+        radial-gradient(circle at 10% 90%,
+            rgba(90, 0, 200, 0.55),
+            transparent 32%),
+
+        #04000b;
+
+    background-size: 200% 200%;
+    animation: background 12s ease-in-out infinite alternate;
+}
+
+@keyframes background {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 20% 100%;
+    }
+}
+
+/* Светящиеся частицы */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle,
+            rgba(255,255,255,.8) 1px,
+            transparent 2px),
+
+        radial-gradient(circle,
+            rgba(0,255,220,.7) 1px,
+            transparent 2px),
+
+        radial-gradient(circle,
+            rgba(170,80,255,.7) 1px,
+            transparent 2px);
+
+    background-size:
+        90px 90px,
+        130px 130px,
+        170px 170px;
+
+    opacity: .3;
+
+    animation: particles 20s linear infinite;
+}
+
+@keyframes particles {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 35px 18px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   АВАТАРКА
+========================= */
+
+.avatar {
+    width: 145px;
+    height: 145px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    background-image: url("avatar.png");
+    background-size: cover;
+    background-position: center;
+
+    border: 4px solid white;
+
+    position: relative;
+
+    box-shadow:
+        0 0 15px #9b35ff,
+        0 0 35px #008cff,
+        0 0 65px #00e6c3;
+}
+
+.avatar::before {
+    content: "";
+
+    position: absolute;
+    inset: -8px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #9b35ff,
+        #008cff,
+        #00e6c3,
+        #9b35ff
+    );
+
+    z-index: -1;
+
+    animation: avatarGlow 4s linear infinite;
+}
+
+@keyframes avatarGlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   ИМЯ
+========================= */
+
+h1 {
+    margin-top: 25px;
+
+    font-size: clamp(30px, 8vw, 44px);
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #bd79ff,
+        #55bfff,
+        #55ffe2
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    margin-top: 9px;
+
+    color: #c8c8d8;
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+}
+
+/* =========================
+   КНОПКИ
+========================= */
+
+.buttons {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.button {
+    width: 100%;
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 14px 20px;
+
+    border-radius: 22px;
+
+    text-decoration: none;
+    color: white;
+
+    background: rgba(5, 5, 22, 0.62);
+
+    border: 1px solid rgba(255,255,255,.18);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.08),
+        0 10px 30px rgba(0,0,0,.35);
+
+    transition: .3s ease;
+}
+
+.button:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.button:active {
+    transform: scale(.97);
+}
+
+.icon {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 16px;
+}
+
+.icon svg {
+    width: 31px;
+    height: 31px;
+}
+
+.name {
+    flex: 1;
+
+    margin-left: 17px;
+
+    text-align: left;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.arrow {
+    font-size: 32px;
+    opacity: .8;
+}
+
+/* TELEGRAM */
+
+.telegram {
+    border-color: rgba(40,170,255,.5);
+}
+
+.telegram .icon {
+    background: rgba(30,160,230,.18);
+}
+
+.telegram .arrow {
+    color: #32b8ff;
+}
+
+.telegram:hover {
+    border-color: #32b8ff;
+
+    box-shadow:
+        0 0 35px rgba(30,170,255,.4);
+}
+
+/* TWITCH */
+
+.twitch {
+    border-color: rgba(145,70,255,.5);
+}
+
+.twitch .icon {
+    background: rgba(145,70,255,.18);
+}
+
+.twitch .arrow {
+    color: #a96cff;
+}
+
+.twitch:hover {
+    border-color: #a96cff;
+
+    box-shadow:
+        0 0 35px rgba(145,70,255,.45);
+}
+
+/* STEAM TRADE */
+
+.trade {
+    border-color: rgba(0,240,210,.55);
+}
+
+.trade .icon {
+    background: rgba(0,230,200,.15);
+}
+
+.trade .arrow {
+    color: #00e6c3;
+}
+
+.trade:hover {
+    border-color: #00e6c3;
+
+    box-shadow:
+        0 0 35px rgba(0,240,210,.45);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 28px;
+
+    color: #77778a;
+
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .avatar {
+        width: 125px;
+        height: 125px;
+    }
+
+    .button {
+        min-height: 76px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ФОНОВАЯ МУЗЫКА -->
+<audio id="music" loop preload="auto">
+    <source src="tsoi.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="container">
+
+    <!-- АВАТАР -->
+    <div class="avatar"></div>
+
+    <!-- НИК -->
+    <h1>m1racle_maybe</h1>
+
+    <div class="subtitle">
+        Мои ссылки
+    </div>
+
+
+    <div class="buttons">
+
+        <!-- TELEGRAM -->
+        <a
+            class="button telegram"
+            href="https://t.me/m1raclemaybe"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        fill="#32b8ff"
+                        d="M21.4 3.4 2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.4ZM8.1 13.2l10.7-6.7c.5-.3-1-.1-.6.2l-8.7 7.9-.3 3.1-2.3-4.5Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="name">TELEGRAM</span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+
+        <!-- TWITCH -->
+        <a
+            class="button twitch"
+            href="https://www.twitch.tv/m1racle_maybe"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        fill="#a96cff"
+                        d="M4 2 2 5v14h5v3l3-3h4l6-6V2H4Zm14 10-3 3h-4l-2 2v-2H6V4h12v8Zm-5-5h2v4h-2V7Zm-4 0h2v4H9V7Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="name">TWITCH</span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+
+        <!-- STEAM TRADE -->
+        <a
+            class="button trade"
+            href="https://steamcommunity.com/tradeoffer/new/?partner=349107256&token=E0d571_U"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        fill="#00e6c3"
+                        d="M21 7h-8v2h5.6l-3.3 3.3-2.1-2.1-5.7 5.7L9 18.4l5.6-5.6 2.1 2.1L20 11.6V17h2V7h-1ZM3 5h9V3H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9v-2H3V5Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="name">STEAM TRADE</span>
+
+            <span class="arrow">›</span>
+
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 m1c
+    </footer>
+
+</div>
+
+
+<script>
+const music = document.getElementById("music");
+
+music.volume = 0.25;
+
+/* Музыка запускается после первого касания */
+function startMusic() {
+    music.play().catch(() => {});
+}
+
+document.addEventListener("click", startMusic, {
+    once: true
+});
+
+document.addEventListener("touchstart", startMusic, {
+    once: true
+});
+</script>
+
+</body>
+</html>
